@@ -627,5 +627,133 @@
     "title": "Gemini API Pro & Agentic Engineering Toolkit",
     "subtitle": "Google GenAI SDK Integration, Custom Agent Skills & Quality Gates",
     "description": "Upgraded personal AI engineering environment migrating from legacy proxy routing to direct Google AI Studio (Gemini API Pro) via the official google-genai SDK. Enforces automated UI/UX anti-slop hard gates (WCAG AA contrast, zero fabricated claims), the 5-Pillar AI Engineer Blueprint standard, and pytest evaluation harnesses."
+  },
+  {
+    "id": "powerbi-executive-bi",
+    "title_id": "Executive Retail & Marketing BI Dashboard (Power BI)",
+    "title_en": "Executive Retail & Marketing BI Dashboard (Power BI)",
+    "subtitle_id": "Dashboard Business Intelligence 3 Halaman (68 Visual) untuk Penjualan, ROI Kampanye & Analitik Produk",
+    "subtitle_en": "3-Page Business Intelligence Dashboard (68 Visuals) for Retail Sales, Campaign ROI & Product Analytics",
+    "description_id": "Dashboard Business Intelligence 3 halaman (Summary, Marketing & Campaign Performance, Product & Portfolio Analytics) berisi 68 visual interaktif resolusi Full HD (1920x1080). Memadukan KPI DAX (ROAS, AOV, Profit Margin, % On-Time, % Returned, Avg CSAT), peta geografis regional Indonesia, Matrix/Pivot Table, dan Slicer dinamis dengan tema warna Executive Slate yang nyaman dibaca oleh HRD dan eksekutif.",
+    "description_en": "3-page Business Intelligence dashboard (Summary, Marketing & Campaign Performance, Product & Portfolio Analytics) featuring 68 interactive visuals in Full HD (1920x1080). Combines DAX KPIs (ROAS, AOV, Profit Margin, % On-Time, % Returned, Avg CSAT), Indonesian regional geospatial mapping, Matrix/Pivot tables, and dynamic slicers styled in an executive-friendly slate palette.",
+    "category": "data-analytics",
+    "featured": false,
+    "priority": 5,
+    "highlight_metric": "3-Page BI • 68 Visuals • DAX KPIs (ROAS, AOV, Margin, CSAT)",
+    "tools": [
+      "Microsoft Power BI",
+      "DAX Measures",
+      "Power Query",
+      "Pivot / Matrix Table",
+      "Geospatial Map",
+      "Executive Theme JSON"
+    ],
+    "github_repo": "",
+    "demo_url": "",
+    "blueprint": {
+      "function_id": "Dataset Transaksi Retail & Marketing -> Pemodelan Relasional & DAX Measures (Total Revenue, Profit Margin, ROAS, AOV, % On-Time, % Returned, Avg CSAT) -> 3 Halaman Dashboard Interaktif (Summary, Marketing & Campaign, Product Analytics) -> Filter Lintas Visual via Slicer Tahun, Segmen, dan Kanal.",
+      "function_en": "Retail & Marketing Transaction Dataset -> Relational Modeling & DAX Measures (Total Revenue, Profit Margin, ROAS, AOV, % On-Time, % Returned, Avg CSAT) -> 3 Interactive Report Pages (Summary, Marketing & Campaign, Product Analytics) -> Cross-Filtered Visuals via Year, Segment, and Channel Slicers.",
+      "utility_id": "Mengubah data mentah penjualan, operasional pengiriman, dan belanja iklan menjadi tampilan eksekutif 3 layar yang memungkinkan manajemen mengevaluasi efisiensi kampanye (ROAS) dan performa produk dalam hitungan detik.",
+      "utility_en": "Transforms raw sales, fulfillment, and ad-spend tables into a 3-screen executive view enabling leadership to evaluate campaign ROAS and product performance within seconds.",
+      "target_id": "Manajer Bisnis, Tim Marketing, Supply Chain Analyst, serta HRD & User Hiring Manager untuk posisi Data Analyst / BI Analyst.",
+      "target_en": "Business Managers, Marketing Teams, Supply Chain Analysts, and Hiring Managers evaluating Data Analyst / BI Analyst readiness.",
+      "layman_proof_id": [
+        "Halaman Summary: Menampilkan kesehatan bisnis seketika (Revenue, Profit, Margin, % On-Time, % Returned) plus peta distribusi wilayah Indonesia (Jakarta, Jawa Barat, Jawa Tengah, Jawa Timur, Sumatra).",
+        "Halaman Marketing & Campaign: Langsung memperlihatkan perbandingan ROAS dan Avg CSAT antar kampanye (Ramadan Sale, Flash Sale Weekend, Loyalty Rewards) dan kanal (Search Ads, Influencer, Social Media).",
+        "Halaman Product Analytics: Memetakan AOV, produk terlaris, dan kontribusi kategori (Electronics, Furniture, Home Appliances) lewat Treemap, Area Chart, dan Matrix interaktif."
+      ],
+      "layman_proof_en": [
+        "Summary Page: Instant view of business health (Revenue, Profit, Margin, % On-Time, % Returned) alongside an Indonesian regional distribution map.",
+        "Marketing & Campaign Page: Directly compares ROAS and Avg CSAT across campaigns (Ramadan Sale, Flash Sale Weekend, Loyalty Rewards) and channels (Search Ads, Influencer, Social Media).",
+        "Product Analytics Page: Maps AOV, top performing products, and category contributions via Treemap, Area Chart, and interactive Matrix tables."
+      ],
+      "eval_metrics": [
+        {
+          "component": "Report Coverage & Architecture",
+          "baseline": "Spreadsheet Statis Terpisah",
+          "optimized": "3 Halaman Terintegrasi (68 Visual Interaktif 1920x1080)",
+          "secondary": "Page Navigator + Cross-Visual Slicers"
+        },
+        {
+          "component": "Business KPI & DAX Layer",
+          "baseline": "Agregasi Manual Per Tabel",
+          "optimized": "10+ KPI Dinamis (ROAS, AOV, Profit Margin, % On-Time, CSAT)",
+          "secondary": "Real-time Filter Context Evaluation"
+        },
+        {
+          "component": "Executive Readability (Theme)",
+          "baseline": "Default High-Saturation Color",
+          "optimized": "Custom Executive Nordic Slate & Sapphire JSON Theme",
+          "secondary": "High-Contrast Legible for HRD & Management"
+        }
+      ]
+    },
+    "architecture_id": "<div class='model-arch-block'><h4>1. Page 1: Executive Summary (26 Visual)</h4><ul><li>KPI Cards utama (Total Revenue, Total Profit, Total Orders, Total Marketing Spend, Profit Margin), 2 Gauge operasional (% On-Time & % Returned), Peta Regional Indonesia, Donut/Pie Segmen & Sales Channel, Line Chart tren, dan Matrix/Pivot Table.</li></ul></div><div class='model-arch-block'><h4>2. Page 2: Marketing & Campaign Performance (20 Visual)</h4><ul><li>Evaluasi efektivitas kampanye (Ramadan Sale, Flash Sale, Independence Day Promo, Loyalty Rewards) melalui ROAS, Scatter Chart Spend vs Revenue, Avg CSAT, dan breakdown 6 kanal pemasaran.</li></ul></div><div class='model-arch-block'><h4>3. Page 3: Product & Portfolio Analytics (22 Visual)</h4><ul><li>Analisis AOV, Top Performing Product, Treemap kategori produk (Electronics, Furniture, Home Appliances), Area Chart tren penjualan, dan Matrix performa per produk.</li></ul></div>",
+    "architecture_en": "<div class='model-arch-block'><h4>1. Page 1: Executive Summary (26 Visuals)</h4><ul><li>Core KPI Cards (Total Revenue, Total Profit, Total Orders, Total Marketing Spend, Profit Margin), 2 operational gauges (% On-Time & % Returned), Indonesian regional map, segment & channel breakdown, trend line chart, and Matrix/Pivot table.</li></ul></div><div class='model-arch-block'><h4>2. Page 2: Marketing & Campaign Performance (20 Visuals)</h4><ul><li>Campaign efficiency analysis across Ramadan Sale, Flash Sale, Loyalty Rewards, and 6 acquisition channels using ROAS, Spend-vs-Revenue scatter plot, and Avg CSAT.</li></ul></div><div class='model-arch-block'><h4>3. Page 3: Product & Portfolio Analytics (22 Visuals)</h4><ul><li>AOV tracking, Top Performing Product highlights, category Treemap (Electronics, Furniture, Home Appliances), trend Area Chart, and product-level Matrix breakdown.</li></ul></div>",
+    "folder_name": "Project_13_PowerBI_Executive_BI"
+  },
+  {
+    "id": "excel-retail-sales-dashboard",
+    "title_id": "Interactive Retail Sales Analytics Dashboard (Microsoft Excel)",
+    "title_en": "Interactive Retail Sales Analytics Dashboard (Microsoft Excel)",
+    "subtitle_id": "Dashboard Penjualan Retail 2 Tahun (1.200 Transaksi): Full Pivot Table, GETPIVOTDATA & Formula Dinamis Tanpa Macro",
+    "subtitle_en": "2-Year Retail Sales Dashboard (1,200 Transactions): Full Pivot Table, GETPIVOTDATA & Dynamic Formulas Without Macros",
+    "description_id": "Dashboard analisis penjualan retail interaktif berbasis Microsoft Excel murni (tanpa Power BI maupun VBA/macro) pada simulasi 1.200 baris transaksi dan 50 jenis produk periode 2024-2025. Menggunakan Pivot Table berlapis, GETPIVOTDATA, IFERROR, serta kombinasi IF + VLOOKUP dengan form control checkbox untuk mengganti metrik grafik bulanan (Penjualan, Profit, Profit%) secara dinamis.",
+    "description_en": "Interactive retail sales analytics dashboard built purely in Microsoft Excel (zero Power BI or VBA macros) over a 2-year simulated dataset (2024-2025, ~1,200 transactions, 50 products). Uses layered Pivot Tables, GETPIVOTDATA, IFERROR, and IF + VLOOKUP form-control checkboxes to dynamically toggle monthly chart metrics (Sales, Profit, Profit%).",
+    "category": "data-analytics",
+    "featured": false,
+    "priority": 6,
+    "highlight_metric": "1,200 Rows • 50 Products • Pure Excel Pivot + GETPIVOTDATA + VLOOKUP",
+    "tools": [
+      "Microsoft Excel",
+      "Pivot Table",
+      "GETPIVOTDATA",
+      "IF + VLOOKUP",
+      "IFERROR",
+      "Form Control Checkbox"
+    ],
+    "github_repo": "",
+    "demo_url": "https://lnkd.in/gA9-p-As",
+    "blueprint": {
+      "function_id": "Data Transaksi Retail 2 Tahun (2024-2025, 1.200 baris, 50 produk) -> Pivot Table Berlapis (Kategori, Jenis Penjualan, Metode Pembayaran, Tren Tahunan) -> Penarikan KPI Otomatis via GETPIVOTDATA & IFERROR -> Form Control Checkbox (IF + VLOOKUP) -> Satu Layar Dashboard Interaktif Tanpa Macro.",
+      "function_en": "2-Year Retail Transaction Data (2024-2025, 1,200 rows, 50 products) -> Layered Pivot Tables (Category, Sales Type, Payment Method, Yearly Trend) -> Automated KPI Extraction via GETPIVOTDATA & IFERROR -> Form Control Checkboxes (IF + VLOOKUP) -> Single-Screen Macro-Free Interactive Dashboard.",
+      "utility_id": "Membuktikan kemampuan analitik data end-to-end menggunakan tool paling umum di perusahaan (Microsoft Excel) tanpa bergantung pada lisensi BI tambahan atau skrip VBA yang sering diblokir kebijakan IT kantor.",
+      "utility_en": "Demonstrates end-to-end data analytics using the most ubiquitous enterprise spreadsheet tool (Microsoft Excel) without requiring extra BI licenses or macro/VBA permissions.",
+      "target_id": "Tim Sales Operations, Finance/Admin Retail, serta HRD & Hiring Manager yang mencari kandidat Data Analyst dengan penguasaan Excel & Pivot Table kuat.",
+      "target_en": "Sales Operations Teams, Retail Finance Analysts, and Hiring Managers evaluating strong Excel & Pivot Table proficiency.",
+      "layman_proof_id": [
+        "Toggle Metrik Grafik Instan: Cukup centang checkbox (Penjualan / Profit / Profit%), grafik tren bulanan langsung berubah otomatis lewat formula IF + VLOOKUP tanpa macro.",
+        "Insight Bisnis Terukur: Kategori Makanan menjadi kontributor terbesar (33%), metode pembayaran Cash mendominasi (44%), dan kanal Online memiliki porsi terkecil dibanding Eceran & Grosir sehingga menjadi peluang pertumbuhan.",
+        "File & Video Bukti Terbuka: File Excel dashboard, tampilan PNG, dan video penjelasan lengkap tersedia langsung melalui tautan Google Drive."
+      ],
+      "layman_proof_en": [
+        "Instant Metric Toggle: Click the Sales / Profit / Profit% checkboxes to dynamically switch the monthly trend chart powered by IF + VLOOKUP with zero macros.",
+        "Actionable Business Insights: Food category leads revenue contribution (33%), Cash remains dominant (44%), and Online sales hold the smallest share versus Retail & Wholesale, flagging an expansion opportunity.",
+        "Open Demo Artifacts: Full Excel workbook, dashboard PNG, and walkthrough video are directly accessible via Google Drive."
+      ],
+      "eval_metrics": [
+        {
+          "component": "Dataset Coverage",
+          "baseline": "Tabel Transaksi Mentah 2024-2025",
+          "optimized": "1.200 Baris Transaksi & 50 Jenis Produk Teragregasi",
+          "secondary": "4 Dimensi Breakdown Pivot Berlapis"
+        },
+        {
+          "component": "Formula Robustness",
+          "baseline": "Hardcoded Cell Reference / Error #DIV/0!",
+          "optimized": "GETPIVOTDATA + IFERROR + Dynamic IF/VLOOKUP",
+          "secondary": "100% Macro-Free (Safe for Corporate IT)"
+        },
+        {
+          "component": "Key Analytical Findings",
+          "baseline": "Ringkasan Penjualan Umum",
+          "optimized": "Makanan 33% | Cash 44% | Online Terkecil",
+          "secondary": "Siap untuk Rekomendasi Strategi Kanal"
+        }
+      ]
+    },
+    "architecture_id": "<div class='model-arch-block'><h4>Teknik Excel & Formula yang Diterapkan</h4><ul><li><b>GETPIVOTDATA:</b> Menarik angka Total Penjualan dan Profit secara otomatis dan tahan terhadap perubahan struktur Pivot Table.</li><li><b>Kombinasi IF + VLOOKUP + Form Control:</b> Menghubungkan checkbox interaktif agar pengguna dapat mengganti seri grafik bulanan (Penjualan / Profit / Profit%) secara instan.</li><li><b>IFERROR:</b> Melindungi seluruh rasio dan persentase margin dari error pembagian nol.</li><li><b>Pivot Table Berlapis:</b> Breakdown penjualan per kategori produk, jenis penjualan (Eceran, Grosir, Online), metode pembayaran, dan tren tahunan 2024-2025.</li></ul></div>",
+    "architecture_en": "<div class='model-arch-block'><h4>Excel Engineering & Formula Architecture</h4><ul><li><b>GETPIVOTDATA:</b> Pulls Total Sales and Profit metrics safely even when Pivot Table layouts expand.</li><li><b>IF + VLOOKUP + Form Controls:</b> Powers interactive checkboxes so users toggle monthly chart series (Sales / Profit / Profit%) on demand.</li><li><b>IFERROR:</b> Guards all margin and percentage ratios against divide-by-zero errors.</li><li><b>Layered Pivot Tables:</b> Multi-dimensional breakdowns by product category, sales channel (Retail, Wholesale, Online), payment method, and 2024-2025 yearly trend.</li></ul></div>",
+    "folder_name": "Project_14_Excel_Sales_Dashboard"
   }
 ]

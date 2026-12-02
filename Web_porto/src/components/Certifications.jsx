@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { playClickSound } from "../utils/audio";
-import { Award, ExternalLink, FileText, ShieldCheck, ChevronDown, ChevronUp, AlertCircle, RefreshCw } from "lucide-react";
+import { Award, ExternalLink, FileText, ShieldCheck, ChevronDown, ChevronUp, AlertCircle, RefreshCw, LayoutGrid, List } from "lucide-react";
 
 const TOP_CREDENTIAL_IDS = [
   "bnsp-data-scientist",
@@ -19,6 +19,7 @@ export const Certifications = ({ onViewDocument }) => {
   const [error, setError] = useState(null);
   const [activeFilter, setActiveFilter] = useState("featured");
   const [showAllInFeatured, setShowAllInFeatured] = useState(false);
+  const [viewMode, setViewMode] = useState("list");
 
   const loadCertificates = () => {
     setLoading(true);
@@ -96,25 +97,54 @@ export const Certifications = ({ onViewDocument }) => {
         </p>
       </div>
 
-      {/* Filter Tabs */}
-      <div className="project-filter-bar" role="group" aria-label={language === "id" ? "Filter sertifikasi" : "Filter certifications"}>
-        {filterTabs.map((tab) => (
+      {/* Filter Tabs + Layout Switcher (Grid / Compact List) */}
+      <div className="certs-toolbar">
+        <div className="project-filter-bar" role="group" aria-label={language === "id" ? "Filter sertifikasi" : "Filter certifications"}>
+          {filterTabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              className={`filter-pill ${activeFilter === tab.id ? "active" : ""}`}
+              aria-pressed={activeFilter === tab.id}
+              onClick={() => {
+                playClickSound();
+                setActiveFilter(tab.id);
+                if (tab.id !== "featured") {
+                  setShowAllInFeatured(false);
+                }
+              }}
+            >
+              {language === "id" ? tab.labelId : tab.labelEn}
+            </button>
+          ))}
+        </div>
+
+        <div className="certs-view-switcher" role="group" aria-label={language === "id" ? "Tata letak sertifikasi" : "Certification layout"}>
           <button
-            key={tab.id}
             type="button"
-            className={`filter-pill ${activeFilter === tab.id ? "active" : ""}`}
-            aria-pressed={activeFilter === tab.id}
+            className={`certs-view-btn ${viewMode === "list" ? "active" : ""}`}
+            aria-pressed={viewMode === "list"}
             onClick={() => {
               playClickSound();
-              setActiveFilter(tab.id);
-              if (tab.id !== "featured") {
-                setShowAllInFeatured(false);
-              }
+              setViewMode("list");
             }}
           >
-            {language === "id" ? tab.labelId : tab.labelEn}
+            <List size={14} aria-hidden="true" />
+            <span>{language === "id" ? "Ringkas" : "Compact"}</span>
           </button>
-        ))}
+          <button
+            type="button"
+            className={`certs-view-btn ${viewMode === "grid" ? "active" : ""}`}
+            aria-pressed={viewMode === "grid"}
+            onClick={() => {
+              playClickSound();
+              setViewMode("grid");
+            }}
+          >
+            <LayoutGrid size={14} aria-hidden="true" />
+            <span>Grid</span>
+          </button>
+        </div>
       </div>
 
       {/* Loading State (R-27) */}
@@ -154,10 +184,82 @@ export const Certifications = ({ onViewDocument }) => {
         </div>
       )}
 
-      {/* Certs Grid */}
+      {/* Certs Display: Compact List (Default, HR-Scannable) or Card Grid */}
       {!loading && !error && displayedCerts.length > 0 && (
         <>
-          <div className="certs-grid">
+          {viewMode === "list" ? (
+            <div className="certs-compact-list">
+              {displayedCerts.map((cert) => {
+                const isBNSP = cert.id.includes("bnsp");
+                const toPublicPath = (url) => {
+                  if (!url) return null;
+                  return url.startsWith("/") ? url : `/${url}`;
+                };
+                const imageSrc = toPublicPath(cert.image_url);
+                const previewSrc = toPublicPath(cert.preview_url || cert.file_url) || imageSrc;
+                const verifyUrl = cert.verification_url && cert.verification_url.trim();
+
+                return (
+                  <article
+                    key={cert.id}
+                    className={`cert-list-row surface-card reveal-on-scroll ${isBNSP ? "is-bnsp-row" : ""}`}
+                  >
+                    <div className="cert-list-main">
+                      <div className="cert-list-meta">
+                        <span className="cert-list-issuer">{cert.issuer || "Dicoding Indonesia"}</span>
+                        {isBNSP && (
+                          <span className="bnsp-pill">
+                            <ShieldCheck size={12} aria-hidden="true" />
+                            <span>BNSP RI</span>
+                          </span>
+                        )}
+                        {cert.credential_id && (
+                          <span className="cert-list-id">ID: {cert.credential_id}</span>
+                        )}
+                      </div>
+                      <h3 className="cert-list-title">
+                        {language === "id" ? cert.title_id || cert.title_en : cert.title_en}
+                      </h3>
+                      {cert.description_id && (
+                        <p className="cert-list-desc">
+                          {language === "id" ? cert.description_id : cert.description_en}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="cert-list-actions">
+                      {previewSrc && (
+                        <button
+                          type="button"
+                          className="card-action-btn"
+                          onClick={() => {
+                            playClickSound();
+                            onViewDocument(previewSrc);
+                          }}
+                        >
+                          <FileText size={13} aria-hidden="true" />
+                          <span>{language === "id" ? "Dokumen" : "View"}</span>
+                        </button>
+                      )}
+                      {verifyUrl && (
+                        <a
+                          href={verifyUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="cert-view-action"
+                          onClick={playClickSound}
+                        >
+                          <span>{language === "id" ? "Verifikasi" : "Verify"}</span>
+                          <ExternalLink size={12} aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="certs-grid">
             {displayedCerts.map((cert) => {
               const isBNSP = cert.id.includes("bnsp");
               const toPublicPath = (url) => {
@@ -262,6 +364,7 @@ export const Certifications = ({ onViewDocument }) => {
               );
             })}
           </div>
+          )}
 
           {activeFilter === "featured" && certs.length > 6 && (
             <div className="certs-expand-row">

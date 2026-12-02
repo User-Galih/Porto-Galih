@@ -9,12 +9,14 @@ import Certifications from "./components/Certifications";
 import Contact from "./components/Contact";
 import ProjectDetailModal from "./components/ProjectDetailModal";
 import DocumentModal from "./components/DocumentModal";
+import HrBriefModal from "./components/HrBriefModal";
 
 function App() {
   const { theme } = useTheme();
   const [activeSection, setActiveSection] = useState("about");
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeDocument, setActiveDocument] = useState(null);
+  const [hrBriefOpen, setHrBriefOpen] = useState(false);
 
   // Active Section Observer
   useEffect(() => {
@@ -109,6 +111,7 @@ function App() {
       <DynamicIsland
         activeSection={activeSection}
         setActiveSection={setActiveSection}
+        onOpenHrBrief={() => setHrBriefOpen(true)}
       />
 
       <main id="main-content" className="main-content-flow">
@@ -117,6 +120,7 @@ function App() {
           <Hero
             setActiveSection={setActiveSection}
             onViewDocument={(url) => setActiveDocument(url)}
+            onOpenHrBrief={() => setHrBriefOpen(true)}
           />
         </div>
 
@@ -158,7 +162,7 @@ function App() {
               className="footer-logo-svg"
             />
             <p className="footer-copyright">
-              &copy; {new Date().getFullYear()} Galih Putra Pratama. AI Engineering &amp; Deep Learning Portfolio.
+              &copy; {new Date().getFullYear()} Galih Putra Pratama. AI Engineer, Machine Learning Engineer &amp; Data Analyst.
             </p>
           </div>
 
@@ -191,6 +195,13 @@ function App() {
         <DocumentModal
           fileUrl={activeDocument}
           onClose={() => setActiveDocument(null)}
+        />
+      )}
+
+      {hrBriefOpen && (
+        <HrBriefModal
+          onClose={() => setHrBriefOpen(false)}
+          onViewDocument={(url) => setActiveDocument(url)}
         />
       )}
     </div>

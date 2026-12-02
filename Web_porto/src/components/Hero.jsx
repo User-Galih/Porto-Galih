@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { playClickSound } from "../utils/audio";
-import { FileText, ShieldCheck, ArrowUpRight, Sparkles, Award } from "lucide-react";
+import { FileText, ShieldCheck, ArrowUpRight, Award } from "lucide-react";
 
 const GithubIcon = ({ size = 16 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -12,43 +12,43 @@ const GithubIcon = ({ size = 16 }) => (
 
 const FOCUS_PILLARS = [
   {
-    id: "all-systems",
-    labelId: "01 · AI & LLM Systems",
-    labelEn: "01 · AI & LLM Systems",
-    headlineId: "Merancang Sistem AI Produksi yang Terukur, Terverifikasi, dan Siap Dipakai Perusahaan.",
-    headlineEn: "Engineering Measurable, Verifiable, Production-Ready AI Systems.",
-    accentWordId: "Siap Dipakai Perusahaan.",
-    accentWordEn: "Production-Ready AI Systems.",
+    id: "ai-engineer",
+    labelId: "01 · AI Engineer",
+    labelEn: "01 · AI Engineer",
+    headlineId: "Membangun Sistem AI & RAG Produksi yang Terukur dan Bebas Halusinasi.",
+    headlineEn: "Engineering Production AI & Grounded RAG Systems Built for Real Workloads.",
+    accentWordId: "Bebas Halusinasi.",
+    accentWordEn: "Real Workloads.",
     descId:
-      "Galih Putra Pratama membangun sistem AI end-to-end dari riset arsitektur model hingga aplikasi web produksi: Multi-Tenant Regulatory RAG berbahasa Indonesia (NusaPolicy v2.0, Recall@5 98%), ekosistem analisis pasar modal BiLSTM + Multi-Head Attention (SmartInvest, akurasi blind test 94.46%), serta orkestrasi Google Gemini API.",
+      "Galih Putra Pratama merancang sistem AI end-to-end dari arsitektur retrieval hingga antarmuka web produksi: Multi-Tenant Regulatory RAG berbahasa Indonesia (NusaPolicy v2.0, Recall@5 98%), orkestrasi Google Gemini API, dan Multi-Agent Financial Copilot.",
     descEn:
-      "Galih Putra Pratama builds end-to-end AI systems from model architecture to live web applications: Multi-Tenant Indonesian Regulatory RAG (NusaPolicy v2.0, 98% Recall@5), BiLSTM + Multi-Head Attention equity intelligence (SmartInvest, 94.46% blind test accuracy), and Google Gemini API orchestration."
+      "Galih Putra Pratama builds end-to-end AI systems from retrieval pipelines to live web apps: Multi-Tenant Indonesian Regulatory RAG (NusaPolicy v2.0, 98% Recall@5), Google Gemini API orchestration, and Multi-Agent Financial Copilots."
   },
   {
-    id: "quant-dl",
-    labelId: "02 · Deep Learning & Quant",
-    labelEn: "02 · Deep Learning & Quant",
-    headlineId: "Arsitektur Deep Learning & Time-Series Kuantitatif dengan Validasi Blind Test Nyata.",
-    headlineEn: "Quantitative Time-Series & Deep Learning Architectures Verified on Blind Tests.",
-    accentWordId: "Validasi Blind Test Nyata.",
-    accentWordEn: "Verified on Blind Tests.",
+    id: "ml-engineer",
+    labelId: "02 · Machine Learning Engineer",
+    labelEn: "02 · Machine Learning Engineer",
+    headlineId: "Model Deep Learning & Computer Vision Tervalidasi Blind Test dan Siap Docker.",
+    headlineEn: "Deep Learning & Computer Vision Models Verified on Blind Tests and Dockerized.",
+    accentWordId: "Siap Docker.",
+    accentWordEn: "Dockerized.",
     descId:
-      "Memimpin tim Capstone AI SmartInvest (DBS Foundation & Dicoding): merancang pipeline real-time yfinance untuk saham LQ45 & IDX30, melatih arsitektur Bidirectional LSTM + Multi-Head Attention (94.46% blind test accuracy, Macro F1 93.00%), serta sistem rekomendasi profil risiko XGBoost (93.10%).",
+      "Merancang pipeline Deep Learning sekuensial BiLSTM + Multi-Head Attention untuk saham LQ45 & IDX30 (94.46% blind test accuracy, Macro F1 93.00%), microservice Computer Vision EfficientNetV2 Dockerized, serta Penulis Pertama jurnal ilmiah JURIKTI (SIFT vs AKAZE).",
     descEn:
-      "Led the SmartInvest AI Capstone team (DBS Foundation & Dicoding): engineered live yfinance market pipelines for LQ45 & IDX30, trained Bidirectional LSTM + Multi-Head Attention models (94.46% blind test accuracy, 93.00% Macro F1), and XGBoost risk-profiling recommenders (93.10%)."
+      "Engineered BiLSTM + Multi-Head Attention time-series models for LQ45 & IDX30 equities (94.46% blind test accuracy, 93.00% Macro F1), Dockerized EfficientNetV2 computer vision microservices, and First Author in JURIKTI journal (SIFT vs AKAZE)."
   },
   {
-    id: "cv-research",
-    labelId: "03 · Computer Vision & Riset",
-    labelEn: "03 · Computer Vision & Research",
-    headlineId: "Computer Vision Terkontainerisasi Docker & Publikasi Riset Ilmiah Terverifikasi DOI.",
-    headlineEn: "Dockerized Computer Vision & Peer-Reviewed Research Published with DOI.",
-    accentWordId: "Terverifikasi DOI.",
-    accentWordEn: "Published with DOI.",
+    id: "data-analyst",
+    labelId: "03 · Data Analyst",
+    labelEn: "03 · Data Analyst",
+    headlineId: "Dashboard Power BI & Analitik Excel Interaktif untuk Keputusan Bisnis Nyata.",
+    headlineEn: "Executive Power BI Dashboards & Dynamic Excel Analytics for Clear Decisions.",
+    accentWordId: "Keputusan Bisnis Nyata.",
+    accentWordEn: "Clear Decisions.",
     descId:
-      "Penulis Pertama pada jurnal ilmiah JURIKTI (komparasi algoritma SIFT vs AKAZE pada dataset wajah NIST, waktu eksekusi 42ms/citra), pengembang microservice klasifikasi 12 kategori objek berbasis EfficientNetV2 (Macro F1 92.8%), serta eksplorasi Quantum Neural Network 8-Qubit Qiskit.",
+      "Tersertifikasi negara BNSP Associate Data Scientist dengan portofolio BI & analitik: Dashboard Power BI 3 halaman (68 visual: Summary, Marketing ROAS & CSAT, Product AOV & Margin) serta Dashboard Penjualan Retail Excel murni (1.200 transaksi, Pivot Table berlapis, GETPIVOTDATA, IF + VLOOKUP tanpa macro).",
     descEn:
-      "First Author in JURIKTI journal (benchmarking SIFT vs AKAZE on NIST facial datasets at 42ms/frame), builder of a 12-class EfficientNetV2 computer vision microservice (92.8% Macro F1), and 8-Qubit Qiskit Quantum Neural Network researcher."
+      "Nationally certified BNSP Associate Data Scientist delivering executive analytics: a 3-page Power BI Dashboard (68 visuals covering Summary, Marketing ROAS & CSAT, and Product AOV) plus a macro-free Excel Retail Sales Dashboard (1,200 rows, layered Pivot Tables, GETPIVOTDATA, and IF + VLOOKUP)."
   }
 ];
 
@@ -56,38 +56,30 @@ const ECOSYSTEM_BRANDS = [
   {
     id: "smartinvest-ecosystem",
     name: "SmartInvest AI",
-    roleId: "BiLSTM + Attention LQ45",
-    roleEn: "BiLSTM + Attention LQ45",
+    roleId: "Analisis portofolio, live IHSG & tabel saham LQ45/IDX30",
+    roleEn: "Portfolio optimizer, live IHSG & LQ45/IDX30 screener",
     logo: "/assets/brands/smartinvest-logo.svg",
     liveUrl: "https://smartinvest-app-one.vercel.app/"
   },
   {
     id: "nusapolicy-copilot",
     name: "NusaPolicy v2.0",
-    roleId: "Multi-Tenant Hybrid RAG",
-    roleEn: "Multi-Tenant Hybrid RAG",
+    roleId: "Tanya pasal PP/UU PDP dengan sitasi resmi & Safe Refusal",
+    roleEn: "Regulatory RAG with statute citations & Safe Refusal",
     logo: "/assets/brands/nusapolicy-logo.svg",
     liveUrl: "https://nusapolicy-copilot.vercel.app"
   },
   {
-    id: "gprompt-workbench",
-    name: "G-Prompt Studio",
-    roleId: "Prompt & Eval Matrix",
-    roleEn: "Prompt & Eval Matrix",
-    logo: "/assets/brands/gprompt-logo.svg",
-    liveUrl: "https://g-prompt.vercel.app"
-  },
-  {
-    id: "waste-classifier",
-    name: "EcoVision CV",
-    roleId: "EfficientNetV2 Docker",
-    roleEn: "EfficientNetV2 Docker",
-    logo: "/assets/brands/ecovision-logo.svg",
-    liveUrl: "https://github.com/User-Galih/waste-classifier"
+    id: "powerbi-executive-bi",
+    name: "Power BI Executive BI",
+    roleId: "3 halaman (68 visual): Revenue, ROAS, Peta & Produk",
+    roleEn: "3-page (68 visuals): Revenue, ROAS, Map & Products",
+    logo: "/assets/brands/gpp-monogram.svg",
+    liveUrl: "#projects"
   }
 ];
 
-export const Hero = ({ setActiveSection, onViewDocument }) => {
+export const Hero = ({ setActiveSection, onViewDocument, onOpenHrBrief }) => {
   const { language } = useLanguage();
   const [activeLens, setActiveLens] = useState(FOCUS_PILLARS[0].id);
 
@@ -147,20 +139,32 @@ export const Hero = ({ setActiveSection, onViewDocument }) => {
             {language === "id" ? currentFocus.descId : currentFocus.descEn}
           </p>
 
-          {/* Primary CTA Buttons */}
+          {/* Primary CTA Buttons (Clean Typography, Zero Decorative Clutter Icons) */}
           <div className="hero-cta-group">
             <button
               type="button"
               className="primary-btn hero-primary-cta"
               onClick={() => handleScrollTo("projects")}
             >
-              <Sparkles size={17} aria-hidden="true" />
               <span>
                 {language === "id"
-                  ? "Masuk ke Showroom 4 Sistem Flagship"
-                  : "Enter 4-System Flagship Showroom"}
+                  ? "Lihat 3 Proyek Unggulan & Evaluasi"
+                  : "Inspect 3 Flagship Systems"}
               </span>
             </button>
+
+            {onOpenHrBrief && (
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={() => {
+                  playClickSound();
+                  onOpenHrBrief();
+                }}
+              >
+                <span>HR Quick Brief</span>
+              </button>
+            )}
 
             <button
               type="button"
@@ -170,7 +174,6 @@ export const Hero = ({ setActiveSection, onViewDocument }) => {
                 if (onViewDocument) onViewDocument("assets/documents/CV_Galih_Putra_Pratama_ATS.pdf");
               }}
             >
-              <FileText size={16} aria-hidden="true" />
               <span>{language === "id" ? "Buka CV ATS (PDF)" : "Read ATS Resume (PDF)"}</span>
             </button>
 
@@ -181,8 +184,8 @@ export const Hero = ({ setActiveSection, onViewDocument }) => {
               className="secondary-btn"
               onClick={playClickSound}
             >
-              <GithubIcon size={16} />
-              <span>github.com/User-Galih</span>
+              <GithubIcon size={15} />
+              <span>GitHub</span>
             </a>
           </div>
 
